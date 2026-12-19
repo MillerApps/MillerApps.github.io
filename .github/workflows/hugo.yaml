@@ -59,11 +59,15 @@ jobs:
           hugo \
             --gc \
             --minify \
+            --destination "$RUNNER_TEMP/site" \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+          cp ../CNAME "$RUNNER_TEMP/site/CNAME"
+      - name: Check internal links, anchors and assets
+        run: python3 scripts/check-links.py "$RUNNER_TEMP/site" --base-url "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./Rabbit-hole/public
+          path: ${{ runner.temp }}/site
 
   # Deployment job
   deploy:
