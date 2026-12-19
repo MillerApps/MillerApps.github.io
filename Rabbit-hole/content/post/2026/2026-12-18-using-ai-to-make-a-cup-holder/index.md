@@ -5,6 +5,15 @@ author: Tyler Miller
 draft: false
 slug: using-ai-to-make-a-cup-holder
 tags: [AI, Hermes, 3D Printing]
+build:
+  publishResources: false
+photos:
+  - src: bottles.png
+    alt: Two 24-ounce Faygo bottles in the printed cup holder on the C2500 dashboard
+  - src: installed.png
+    alt: Front view of the white cup holder on the pullout with the threaded thumbwheel between the wells
+  - src: inserts.png
+    alt: Top view showing the three green fingers of each removable insert
 ---
 
 In my last post I wrote about switching this site over to Hugo. Apparently I got that working well enough to leave it alone for almost two years.
@@ -35,6 +44,8 @@ By revision eight we were down to tenths of a millimeter. The hole is 92 mm acro
 {{< figure src="r04-assembly.png" link="r04-assembly.png" alt="Double cup holder with an orange thumbwheel between the wells and a green T-shaped foot underneath" caption="R04 · Double cup holder" >}}
 {{< figure src="flex08.png" link="flex08.png" alt="Removable insert with three flexible fingers rising from a continuous ring" caption="R08 · Removable insert" >}}
 {{< /project-previews >}}
+
+{{< photo-gallery >}}
 
 I’ve put a ridiculous amount of thought into a cup holder.
 

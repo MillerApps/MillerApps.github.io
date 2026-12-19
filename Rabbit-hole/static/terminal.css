@@ -237,6 +237,68 @@ figure video {
   height: auto;
 }
 
+.photo-gallery {
+  display: grid;
+  margin-top: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.photo-gallery a:first-child {
+  grid-column: 1 / -1;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.photo-gallery a {
+  border: 1px solid var(--panel-border);
+}
+
+.photo-gallery a:hover {
+  border-color: var(--accent);
+}
+
+.image-viewer {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--background);
+}
+
+.image-viewer::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+
+.image-viewer img {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: auto;
+  max-width: 94vw;
+  max-height: 90dvh;
+  cursor: zoom-out;
+}
+
+.image-viewer button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 24px;
+}
+
 .project-previews {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -249,6 +311,7 @@ figure video {
 }
 
 .project-previews img {
+  cursor: zoom-in;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;

@@ -1,0 +1,17 @@
+<div class="photo-gallery">
+  {{ range $index, $photo := .Page.Params.photos }}
+    {{ $original := $.Page.Resources.Get (default "" .src) }}
+    {{ if not $original }}
+      {{ errorf "photo-gallery: missing photos[%d].src or file %q at %s" $index .src $.Position }}
+      {{ continue }}
+    {{ end }}
+    {{ $full := $original.Fit "1920x1920 webp q85" }}
+    {{ $size := cond (eq $index 0) 960 720 }}
+    {{ $preview := $original.Fit (printf "%dx%d webp q85" $size $size) }}
+    <a href="{{ $full.RelPermalink }}" aria-label="Enlarge: {{ .alt }}">
+      <img src="{{ $preview.RelPermalink }}" alt="{{ .alt }}" loading="lazy"
+           width="{{ $preview.Width }}" height="{{ $preview.Height }}">
+    </a>
+  {{ end }}
+</div>
+<script type="module" src="{{ "photo-gallery.js" | relURL }}"></script>
