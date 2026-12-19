@@ -1093,8 +1093,8 @@ button {
 .pagination__buttons .pagination__command {
   display: inline-flex;
   align-items: center;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  font-size: clamp(0.82rem, 4vw, 1rem);
   gap: 0.6ch;
   padding: 6px 10px;
   border: 1px solid var(--panel-border);
@@ -1276,10 +1276,6 @@ button {
 }
 
 @media (max-width: 684px) {
-  .pagination__command .post-command__prompt {
-    display: none;
-  }
-
   .post-content :is(ul, ol) {
     margin-left: 2ch;
   }

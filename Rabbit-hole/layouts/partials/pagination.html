@@ -1,27 +1,22 @@
-<div class="pagination">
+{{ with .Paginator }}
+{{ if or .HasPrev .HasNext }}
+<nav class="pagination" aria-label="Post pages">
   <div class="pagination__buttons">
-    {{ $user := (default "user" $.Site.Params.owner) | lower }}
-    {{ $host := "rabbit-hole" }}
-    {{ $path := "~" }}
-    {{ $prompt := printf "%s@%s:%s$" $user $host $path }}
-    {{ if .Paginator.HasPrev }}
-      <a href="{{ .Paginator.Prev.URL }}" class="pagination__command prev">
-        <span class="post-command__prompt">{{ $prompt }}</span>
+    {{ with .Prev }}
+      <a href="{{ .URL }}" class="pagination__command" rel="prev" aria-label="Newer posts">
+        <span aria-hidden="true">←</span>
         <span class="post-command__verb">cat</span>
         <span class="post-command__file">newer-posts.md</span>
-        <span class="post-command__caret">▊</span>
       </a>
     {{ end }}
-    {{ if and .Paginator.HasPrev .Paginator.HasNext }}
-      ::
-    {{ end }}
-    {{ if .Paginator.HasNext }}
-      <a href="{{ .Paginator.Next.URL }}" class="pagination__command next">
-        <span class="post-command__prompt">{{ $prompt }}</span>
+    {{ with .Next }}
+      <a href="{{ .URL }}" class="pagination__command" rel="next" aria-label="Older posts">
         <span class="post-command__verb">cat</span>
         <span class="post-command__file">older-posts.md</span>
-        <span class="post-command__caret">▊</span>
+        <span aria-hidden="true">→</span>
       </a>
     {{ end }}
   </div>
-</div>
+</nav>
+{{ end }}
+{{ end }}
