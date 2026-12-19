@@ -202,6 +202,69 @@ figure video {
   margin-bottom: 0;
 }
 
+.logo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 64px) minmax(0, 60px) minmax(0, 136px);
+  place-items: center;
+  justify-content: center;
+  gap: clamp(12px, 5vw, 36px);
+  padding: 1rem 0;
+  border-block: 1px dashed var(--panel-border);
+}
+
+.logo-row figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.logo-row a {
+  display: block;
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.logo-row a:hover,
+.logo-row a:focus-visible {
+  background: var(--panel-bg);
+}
+
+.logo-row img {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  height: auto;
+}
+
+.project-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.project-previews figure,
+.project-previews p {
+  margin: 0;
+}
+
+.project-previews img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+}
+
+.project-previews figcaption {
+  margin: 0;
+  padding: 0.4rem;
+  background: var(--panel-bg);
+  color: var(--foreground);
+  font-size: 0.85rem;
+}
+
 figure figcaption {
   background: var(--accent);
   color: var(--background);
