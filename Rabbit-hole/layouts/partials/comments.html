@@ -1,4 +1,4 @@
-{{ if .Params.comments }}
+{{ if .Params.comments | default (eq .Type site.Params.contentTypeName) }}
 <script src="https://giscus.app/client.js"
         data-repo="millerapps/MillerApps.github.io"
         data-repo-id="MDEwOlJlcG9zaXRvcnkzNjUxNzI4NA=="
