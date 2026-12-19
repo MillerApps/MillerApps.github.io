@@ -2,7 +2,7 @@
 title: "Using AI to Make a Cup Holder"
 date: 2026-12-18
 author: Tyler Miller
-draft: true
+draft: false
 slug: using-ai-to-make-a-cup-holder
 tags: [AI, Hermes, 3D Printing]
 ---
