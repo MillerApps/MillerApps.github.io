@@ -380,6 +380,11 @@ code {
   border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
 }
 
+.post-content :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 kbd {
   border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   border-left: 1px solid var(--accent);
@@ -557,6 +562,7 @@ button {
 }
 
 .post--single .post-content--framed {
+  overflow-wrap: anywhere;
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px dashed var(--panel-border);
@@ -960,10 +966,6 @@ button {
   color: var(--muted);
 }
 
-.pagination__command {
-  align-items: baseline;
-}
-
 .post-command__meta {
   color: var(--muted);
   font-size: 0.85em;
@@ -1054,9 +1056,11 @@ button {
   gap: 16px;
 }
 
-.pagination__command {
+.pagination__buttons .pagination__command {
   display: inline-flex;
   align-items: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
   gap: 0.6ch;
   padding: 6px 10px;
   border: 1px solid var(--panel-border);
@@ -1238,6 +1242,20 @@ button {
 }
 
 @media (max-width: 684px) {
+  .pagination__command .post-command__meta,
+  .pagination__command .post-command__prompt {
+    display: none;
+  }
+
+  .post-content :is(ul, ol) {
+    margin-left: 2ch;
+  }
+
+  .prompt-command__file {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .header__inner {
     flex-direction: column;
     align-items: flex-start;
