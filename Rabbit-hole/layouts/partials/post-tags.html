@@ -1,0 +1,5 @@
+{{ with .GetTerms "tags" }}
+  <span class="post-tags">
+    {{ range $i, $term := . }}<a href="{{ $term.RelPermalink }}">{{ index $.Params.tags $i }}</a>{{ end }}
+  </span>
+{{ end }}

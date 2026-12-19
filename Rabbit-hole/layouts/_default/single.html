@@ -1,38 +1,7 @@
 {{ define "main" }}
 <article class="post post--single">
-  {{ $file := printf "%s.md" (urlize .Title) }}
-  {{ $user := (default "user" $.Site.Params.owner) | lower }}
-  {{ $host := "rabbit-hole" }}
-  {{ $path := printf "~/post/%s" (urlize .Title) }}
   <div class="post-shell">
-    <div class="post-prompt post-prompt--single">
-      <div class="prompt-line prompt-line--top">
-        <span class="prompt-lead prompt-lead--top">╭─</span>
-        <span class="prompt-left">{{ $user }}@{{ $host }}:{{ $path }}</span>
-        <span class="prompt-fill" aria-hidden="true"></span>
-        <span class="prompt-right">
-          {{- if .Date -}}
-            <span class="prompt-label">at</span>
-            <span class="prompt-value">{{- partial "post-date" . -}}</span>
-          {{- end -}}
-          {{- if and .Date .Params.Author -}}
-            <span class="prompt-divider">·</span>
-          {{- end -}}
-          {{- with .Params.Author -}}
-            <span class="prompt-label">by</span>
-            <span class="prompt-value">{{ . }}</span>
-          {{- end -}}
-        </span>
-      </div>
-      <div class="prompt-line prompt-line--lead">
-        <span class="prompt-lead">╰─❯</span>
-        <a class="prompt-command" href="{{ .Permalink }}">
-          <span class="prompt-command__verb">cat</span>
-          <span class="prompt-command__file">{{ $file }}</span>
-          <span class="prompt-cursor" aria-hidden="true">▊</span>
-        </a>
-      </div>
-    </div>
+    {{ partial "post-prompt.html" (dict "post" . "single" true) }}
 
     {{- if and (.Param "readingTime") (eq (.Param "readingTime") true) -}}
       <div class="post-meta post-meta--reading">
@@ -44,13 +13,7 @@
       <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
     </h1>
 
-    {{ if .Params.tags }}
-      <span class="post-tags">
-        {{ range .Params.tags }}
-        <a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">{{ . }}</a>
-        {{ end }}
-      </span>
-    {{ end }}
+    {{ partial "post-tags.html" . }}
     {{ partial "cover.html" . }}
 
     {{ if (.Params.Toc | default .Site.Params.Toc) }}

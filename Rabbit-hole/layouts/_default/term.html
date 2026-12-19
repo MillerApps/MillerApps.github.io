@@ -32,15 +32,7 @@
           {{- end -}}
         </div>
 
-        {{ if .Params.tags }}
-          <span class="post-tags">
-            {{ range .Params.tags }}
-            <a href="{{ (urlize (printf "tags/%s/" . )) | absLangURL }}">
-              {{- . -}}
-            </a>
-            {{ end }}
-          </span>
-        {{ end }}
+        {{ partial "post-tags.html" . }}
 
         {{ partial "cover.html" . }}
 

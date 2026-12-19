@@ -13,8 +13,9 @@
 
 {{ template "_internal/google_analytics.html" . }}
 
-{{ $css := resources.Match "css/*.css" }}
-{{ range $css }}
+{{/* The theme's terminal.css is an empty placeholder for our site stylesheet. */}}
+{{ range resources.Match "css/*.css" }}
+  {{ if eq (path.Base .Name) "terminal.css" }}{{ continue }}{{ end }}
   {{ $styles := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.Permalink }}">
 {{ end }}

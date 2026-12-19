@@ -1,0 +1,17 @@
+<h1 class="visually-hidden">{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+{{ with .Content }}<div class="index-content">{{ . }}</div>{{ end }}
+{{ $pages := .Pages }}
+{{ if .IsHome }}
+  {{ $pages = where site.RegularPages "Type" site.Params.contentTypeName }}
+{{ end }}
+<div class="posts">
+  {{ range (.Paginate $pages).Pages }}
+    <article class="post on-list">
+      {{ partial "post-prompt.html" (dict "post" .) }}
+      {{ partial "post-tags.html" . }}
+      {{ partial "cover.html" . }}
+      {{ partial "post-summary.html" . }}
+    </article>
+  {{ end }}
+  {{ partial "pagination.html" . }}
+</div>
