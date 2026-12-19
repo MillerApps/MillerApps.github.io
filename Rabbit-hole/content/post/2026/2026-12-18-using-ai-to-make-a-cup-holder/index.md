@@ -21,6 +21,8 @@ In my last post I wrote about switching this site over to Hugo. Apparently I got
 
 Since then I’ve switched to using [Hermes Agent](https://hermes-agent.nousresearch.com/), an open-source AI harness from [Nous Research](https://nousresearch.com/). If you’re wondering what the hell a harness is, it’s the software that lets the AI model use tools on my end. I can swap out the model and keep the same setup.
 
+If you want to give Nous Portal a shot, here’s [my referral link](https://portal.nousresearch.com/r/millerapps).
+
 One of the more interesting things I’ve been messing around with lately is 3D modeling. I set up a separate [Hermes](https://hermes-agent.nousresearch.com/) profile called Caliper and hooked it up to [SolidCraft](https://solidcraft.io/). That lets Caliper build a CAD model, take measurements and make changes to it.
 
 I’ve also been looking into [Anomaly](https://anoma.ly/)’s [Baku](https://anoma.ly/baku/), which lets an agent work in Blender without opening the GUI.
