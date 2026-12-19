@@ -1,0 +1,4 @@
+<h{{ .Level }} id="{{ .Anchor }}">
+  {{- .Text -}}
+  <a href="#{{ .Anchor | safeURL }}" class="hanchor" aria-label="Link to {{ .PlainText }}">#</a>
+</h{{ .Level }}>

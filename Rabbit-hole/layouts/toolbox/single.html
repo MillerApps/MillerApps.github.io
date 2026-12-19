@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="post post--toolbox">
+  <h1 class="visually-hidden">{{ .Title }}</h1>
   {{ $user := (default "user" $.Site.Params.owner) | lower }}
   {{ $host := "rabbit-hole" }}
   {{ $path := "~/toolbox" }}
