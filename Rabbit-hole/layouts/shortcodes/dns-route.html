@@ -1,0 +1,32 @@
+<figure class="dns-route">
+  <div class="dns-map" role="img" aria-label="A home device sends DNS directly to pfSense. A remote phone reaches pfSense through Tailscale. pfSense forwards to AdGuard Home over TLS. AdGuard filters requests and queries Mullvad over HTTPS or TLS. Answers travel back along the same path.">
+    <div class="dns-legend"><span>↓ Request</span><span>↑ Response</span></div>
+    <div class="dns-clients">
+      <div class="dns-node">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+        At home
+      </div>
+      <div class="dns-node">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        Away
+      </div>
+      <div class="dns-hop"><span>DNS or DoT</span></div>
+      <div class="dns-hop"><span>Tailscale</span></div>
+    </div>
+    <div class="dns-node">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="10" width="20" height="10" rx="2"/><path d="M5 10V4m14 6V4M6 15h1m3 0h1m4 0h3"/></svg>
+      <strong>pfSense</strong><span>Forwarding</span>
+    </div>
+    <div class="dns-hop">DNS over TLS</div>
+    <div class="dns-node">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>
+      <strong>AdGuard Home</strong><span>Filtering</span>
+    </div>
+    <div class="dns-hop">DoH or DoT</div>
+    <div class="dns-node">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <strong>Mullvad DNS</strong><span>Upstream resolver</span>
+    </div>
+  </div>
+  <figcaption>Blocked requests stop at AdGuard Home. Cached answers can come back sooner.</figcaption>
+</figure>

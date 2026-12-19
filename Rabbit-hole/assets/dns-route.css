@@ -1,0 +1,125 @@
+.dns-route {
+  width: 100%;
+  container-type: inline-size;
+  margin-inline: 0;
+  background: var(--background);
+  border: 1px solid var(--panel-border);
+}
+
+.dns-map {
+  padding: clamp(8px, 4cqi, 28px);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.dns-legend, .dns-node, .dns-hop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1ch;
+}
+
+.dns-legend {
+  gap: 3ch;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.dns-clients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3%;
+}
+
+.dns-node {
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--foreground);
+  padding: 0.75rem 1rem;
+}
+
+.dns-node svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dns-node span {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.85em;
+}
+
+.dns-hop {
+  font-size: 0.85rem;
+  padding-block: 0.3rem;
+}
+
+.dns-hop::before, .dns-hop::after {
+  font-size: 1.4rem;
+}
+
+.dns-hop::before, .dns-legend span:first-child {
+  color: var(--ctp-green);
+}
+
+.dns-hop::after, .dns-legend span:last-child {
+  color: var(--ctp-sky);
+}
+
+.dns-hop::before { content: "↓"; }
+.dns-hop::after { content: "↑"; }
+
+.dns-route figcaption {
+  background: transparent;
+  border-top: 1px dashed var(--panel-border);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  padding: 0.8rem 1rem;
+  margin: 0;
+  text-align: left;
+}
+
+@container (max-width: 440px) {
+  .dns-node {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0.2rem;
+    font-size: 0.9rem;
+  }
+  .dns-node span { margin: 0; }
+  .dns-hop, .dns-legend { font-size: 0.75rem; gap: 0.4ch; }
+  .dns-hop::before, .dns-hop::after { font-size: 1rem; }
+  .dns-legend { gap: 2ch; }
+}
+
+@container (max-width: 250px) {
+  .dns-clients .dns-hop {
+    flex-wrap: wrap;
+    column-gap: 1ch;
+    row-gap: 0;
+  }
+  .dns-clients .dns-hop::before { order: 1; }
+  .dns-clients .dns-hop::after { order: 2; }
+  .dns-clients .dns-hop span { flex-basis: 100%; }
+}
+
+.post-content blockquote, .post-content details {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--accent);
+  background: var(--background);
+}
+
+.post-content blockquote::before { content: none; }
+.post-content h3 { color: var(--ctp-sky); }
+.post-content :is(h2, h3, h4) { scroll-margin-top: 1rem; }
+.post-content h3[id*="step-"] {
+  border-top: 1px dashed var(--panel-border);
+  padding-top: 1.4rem;
+}
+.post-content #step-by-step-setup-guide + ol li { padding-block: 0.25rem; }
