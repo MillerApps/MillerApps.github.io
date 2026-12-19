@@ -2,6 +2,7 @@
 title: "Using AI to Make a Cup Holder"
 date: 2026-12-18
 author: Tyler Miller
+description: "I gave an AI agent some pictures and measurements of my C2500. Eight revisions later, I’m still messing with a cup holder."
 draft: false
 slug: using-ai-to-make-a-cup-holder
 tags: [AI, Hermes, 3D Printing]

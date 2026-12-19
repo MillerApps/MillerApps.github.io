@@ -1011,8 +1011,19 @@ button {
   text-underline-offset: 0.2em;
 }
 
-.post-content--summary {
-  margin-top: 6px;
+.summary-meta {
+  display: flex;
+  gap: 1.5ch;
+  font-size: 0.85em;
+  color: var(--ctp-sky);
+}
+
+.summary-meta span {
+  color: var(--ctp-green);
+}
+
+.post-content--summary p {
+  margin: 0 0 0.75rem;
 }
 
 .post.on-list .post-content--summary {

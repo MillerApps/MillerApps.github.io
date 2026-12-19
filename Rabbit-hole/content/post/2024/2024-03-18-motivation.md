@@ -5,6 +5,8 @@ date: 2024-03-18
 categories: ["motivation", "dev", "software", "funk", "focus"]
 comments: True
 author: Tyler Miller
+description: "I almost gave up halfway through writing a post about motivation. That pretty much sums it up."
+tags: [Life, Motivation]
 permalink: motivation
 archived: false
 ---

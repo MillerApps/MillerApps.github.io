@@ -1,0 +1,9 @@
+<div class="post-content post-content--summary">
+  <p>{{ with .Description }}{{ . | plainify }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
+  <div class="summary-meta">
+    {{ if .Param "readingTime" }}{{ .ReadingTime }} {{ site.Params.minuteReadingTime }}{{ end }}
+    {{ with .Resources.Match "*.zip" }}
+      <span>↓ {{ len . }} {{ cond (eq (len .) 1) "download" "downloads" }}</span>
+    {{ end }}
+  </div>
+</div>

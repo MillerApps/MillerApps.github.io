@@ -5,6 +5,8 @@ date:   2024-01-15 5:36:45
 categories: ["neat", "things new to me", "software", "swift", "keypath"]
 comments: True
 author: Tyler Miller
+description: "What the hell is a KeyPath? A quick look at how to read a property in Swift using a key path."
+tags: [Swift, KeyPaths]
 permalink: swift-keypaths
 archived: false
 ---

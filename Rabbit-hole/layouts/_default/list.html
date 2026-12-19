@@ -60,15 +60,7 @@
 
         {{ partial "cover.html" . }}
 
-        <div class="post-content post-content--summary">
-          {{ $summary := "" }}
-          {{ if .Description }}
-            {{ $summary = .Description | plainify }}
-          {{ else }}
-            {{ $summary = .Summary | plainify }}
-          {{ end }}
-          <p>{{ $summary | truncate 120 }}</p>
-        </div>
+        {{ partial "post-summary.html" . }}
       </article>
     {{ end }}
 
