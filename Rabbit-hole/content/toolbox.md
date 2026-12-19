@@ -16,6 +16,9 @@ groups:
       - name: Rex
         url: https://www.superlogical.com/rex
         note: My terminal for coding and previewing this site
+      - name: Paneru
+        url: https://github.com/karinushka/paneru
+        note: Tiles my Mac windows in a strip I can scroll through
       - name: Nix
         url: https://nixos.org/
         note: Mac setup and the Hugo dev shell for this blog
