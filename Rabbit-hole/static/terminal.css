@@ -966,12 +966,6 @@ button {
   color: var(--muted);
 }
 
-.post-command__meta {
-  color: var(--muted);
-  font-size: 0.85em;
-  margin-left: 0.6ch;
-}
-
 .prompt-command:hover,
 .prompt-command:focus-visible {
   text-decoration: underline;
@@ -1054,6 +1048,46 @@ button {
 
 .pagination__buttons {
   gap: 16px;
+}
+
+.post-neighbors {
+  margin: 2rem 0;
+}
+
+.post-neighbors .pagination__title {
+  margin: 0 0 1rem;
+}
+
+.post-neighbors__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.post-neighbors__links a {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: start;
+  gap: 0.35rem 1ch;
+  padding: 0.75rem 1rem;
+  color: var(--foreground);
+  border: 1px solid var(--panel-border);
+  text-decoration: none;
+}
+
+.post-neighbors__direction {
+  grid-column: 1 / -1;
+  color: var(--ctp-sky);
+  font-size: 0.85em;
+}
+
+.post-neighbors__links .post-command__file {
+  overflow-wrap: anywhere;
+}
+
+.post-neighbors__links a:is(:hover, :focus-visible) {
+  background: var(--panel-bg);
+  border-color: var(--accent);
 }
 
 .pagination__buttons .pagination__command {
@@ -1242,7 +1276,6 @@ button {
 }
 
 @media (max-width: 684px) {
-  .pagination__command .post-command__meta,
   .pagination__command .post-command__prompt {
     display: none;
   }
