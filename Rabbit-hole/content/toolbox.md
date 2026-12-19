@@ -1,127 +1,55 @@
 ---
 title: Toolbox
 type: toolbox
-permalink: /toolbox/
-ls:
-  - perm: "drwxr-xr-x"
-    links: "14"
-    user: "millerapps"
-    group: "staff"
-    size: "448B"
-    date: "Feb 26 2026"
-    name: "."
-    kind: "dir"
-  - perm: "drwx------"
-    links: "10"
-    user: "millerapps"
-    group: "staff"
-    size: "320B"
-    date: "Feb 26 2026"
-    name: ".."
-    kind: "dir"
-  - perm: "-rw-r--r--"
-    links: "1"
-    user: "millerapps"
-    group: "staff"
-    size: "36G"
-    date: "Feb 26 2026"
-    name: "hw-macbook-pro-14in"
-    kind: "file"
-  - perm: "-rw-r--r--"
-    links: "1"
-    user: "millerapps"
-    group: "staff"
-    size: "5G"
-    date: "Feb 26 2026"
-    name: "hw-apple-studio-display"
-    kind: "file"
-  - perm: "-rw-r--r--"
-    links: "1"
-    user: "millerapps"
-    group: "staff"
-    size: "3G"
-    date: "Feb 26 2026"
-    name: "hw-lg-4k-monitor"
-    kind: "file"
-  - perm: "-rw-r--r--"
-    links: "1"
-    user: "millerapps"
-    group: "staff"
-    size: "256M"
-    date: "Feb 26 2026"
-    name: "hw-dygma-defy-keyboard"
-    kind: "file"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-nix"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-homebrew"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-ghostty"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-neovim"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-zed"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-lazygit"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-raycast"
-    kind: "dir"
-  - perm: "drwxr-xr-x"
-    links: "2"
-    user: "millerapps"
-    group: "staff"
-    size: "64B"
-    date: "Feb 26 2026"
-    name: "sw-tailscale"
-    kind: "dir"
-  - perm: "lrwxr-xr-x"
-    links: "1"
-    user: "millerapps"
-    group: "staff"
-    size: "41B"
-    date: "Feb 26 2026"
-    name: "dotfiles"
-    target: "github.com/millerapps/dotfiles"
-    kind: "link"
+description: "The hardware, software and dotfiles behind my Mac setup, coding projects and 3D prints."
+groups:
+  - name: Hardware
+    tools:
+      - name: MacBook Pro
+        note: 14-inch, M3 Pro, 36 GB RAM
+      - name: Apple Studio Display
+      - name: LG 4K monitor
+      - name: Dygma Defy
+        note: Split keyboard
+  - name: Software
+    tools:
+      - name: Rex
+        url: https://www.superlogical.com/rex
+        note: My terminal for coding and previewing this site
+      - name: Nix
+        url: https://nixos.org/
+        note: Mac setup and the Hugo dev shell for this blog
+      - name: Homebrew
+        url: https://brew.sh/
+      - name: Neovim
+        url: https://neovim.io/
+      - name: Zed
+        url: https://zed.dev/
+        note: I still open it once in a while
+      - name: Lazygit
+        url: https://github.com/jesseduffield/lazygit
+      - name: Raycast
+        url: https://www.raycast.com/
+      - name: Tailscale
+        url: https://tailscale.com/
+        note: Access to my home network
+  - name: AI and 3D modeling
+    tools:
+      - name: OpenCode
+        url: https://opencode.ai/
+        note: My coding agent for this blog
+      - name: Hermes Agent
+        url: https://hermes-agent.nousresearch.com/
+        note: I use a separate profile called Caliper for CAD work
+      - name: SolidCraft
+        url: https://solidcraft.io/
+        note: Designing parts for the 3D printer
+      - name: Baku
+        url: https://anoma.ly/baku/
+        note: Exploring Blender through an agent
+  - name: Configuration
+    tools:
+      - name: dotfiles
+        url: https://github.com/millerapps/dotfiles
+        note: github.com/millerapps/dotfiles
 ---

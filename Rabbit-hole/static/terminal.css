@@ -652,29 +652,32 @@ button {
 }
 
 .ls-output h2 {
-  font-size: 1.05em;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-size: 1em;
+  margin: 0 0 8px;
   color: var(--ctp-sky);
 }
 
 .ls-output ul {
   list-style: none;
-  margin-left: 0;
+  margin: 0;
 }
 
 .ls-output li {
-  position: relative;
-  padding-left: 1.6ch;
-  line-height: 1.6;
+  display: grid;
+  grid-template-columns: 10ch 21ch 1fr;
+  gap: 0.25rem 2ch;
+  padding: 0.3rem 0;
 }
 
-.ls-output li::before {
-  content: "-";
-  position: absolute;
-  left: 0;
-  color: var(--ctp-mauve);
+.ls-output section + section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--panel-border);
+}
+
+.ls-note {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
 }
 
 .ls-header {
@@ -782,11 +785,14 @@ button {
   min-width: 10ch;
 }
 
-.whoami-sep {
+.whoami-key::after {
+  content: ":";
   color: var(--muted);
 }
 
 .whoami-value {
+  margin: 0;
+  overflow-wrap: anywhere;
   color: var(--foreground);
 }
 
@@ -802,7 +808,6 @@ button {
 
 .whoami-note {
   margin-top: 16px;
-  color: var(--muted);
 }
 
 @media (min-width: 1100px) {
@@ -852,7 +857,15 @@ button {
   }
 
   .post--toolbox .ls-output {
-    font-size: 0.7em;
+    font-size: 0.9em;
+  }
+
+  .ls-output li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ls-output .ls-perm {
+    display: none;
   }
 
   .post--toolbox .ls-line__main {
