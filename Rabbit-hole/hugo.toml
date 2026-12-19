@@ -95,13 +95,17 @@ pagination.pagerSize = 5
         [[languages.en.menu.main]]
           identifier = "about"
           name = "About"
-          url = "/about"
+          url = "/about/"
+        [[languages.en.menu.main]]
+          identifier = "archive"
+          name = "Archive"
+          url = "/archive/"
         [[languages.en.menu.main]]
           identifier = "Github"
-          name = "Github"
+          name = "GitHub"
           url = "https://github.com/MillerApps"
         [[languages.en.menu.main]]
           identifier = "Toolbox"
           name = "Toolbox"
-          url = "/toolbox"
+          url = "/toolbox/"
 

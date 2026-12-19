@@ -1,0 +1,34 @@
+{{ define "main" }}
+  {{ $posts := where site.RegularPages "Section" site.Params.contentTypeName }}
+  <article class="post post--archive">
+    <h1 class="visually-hidden">{{ .Title }}</h1>
+    <div class="post-prompt">
+      <div class="prompt-line prompt-line--lead">
+        <span class="prompt-lead" aria-hidden="true">╰─❯</span>
+        <span class="prompt-command">
+          <span class="prompt-command__verb">tree</span>
+          <span class="prompt-command__file">~/posts</span>
+          <span class="prompt-cursor" aria-hidden="true">▊</span>
+        </span>
+      </div>
+    </div>
+    <div class="archive-tree">
+      {{ $years := $posts.GroupByDate "2006" "desc" }}
+      {{ range $i, $year := $years }}
+        <section>
+          <h2><span aria-hidden="true">{{ if eq $i (sub (len $years) 1) }}└──{{ else }}├──{{ end }} </span>{{ .Key }}/</h2>
+          <ul>
+            {{ range $j, $post := .Pages.ByDate.Reverse }}
+              <li>
+                <span aria-hidden="true">{{ if eq $j (sub (len $year.Pages) 1) }}└──{{ else }}├──{{ end }}</span>
+                <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ .Title | urlize }}.md</a>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+      <small>{{ len $years }} directories, {{ len $posts }} files</small>
+    </div>
+  </article>
+{{ end }}
