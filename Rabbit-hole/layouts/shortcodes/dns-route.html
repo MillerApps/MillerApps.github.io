@@ -1,5 +1,5 @@
 <figure class="dns-route">
-  <div class="dns-map" role="img" aria-label="A home device sends DNS directly to pfSense. A remote phone reaches pfSense through Tailscale. pfSense forwards to AdGuard Home over TLS. AdGuard filters requests and queries Mullvad over HTTPS or TLS. Answers travel back along the same path.">
+  <div class="dns-map" role="img" aria-label="In 2024, home devices reached pfSense directly and remote phones connected through Tailscale. pfSense forwarded to AdGuard Home over TLS. AdGuard filtered requests and queried Mullvad over HTTPS or TLS. Answers returned along the same path. Mullvad retired this public service in November 2026.">
     <div class="dns-legend"><span>↓ Request</span><span>↑ Response</span></div>
     <div class="dns-clients">
       <div class="dns-node">
@@ -25,7 +25,7 @@
     <div class="dns-hop">DoH or DoT</div>
     <div class="dns-node">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
-      <strong>Mullvad DNS</strong><span>Upstream resolver</span>
+      <strong>Mullvad DNS</strong><span>Retired Nov 2026</span>
     </div>
   </div>
   <figcaption>Blocked requests stop at AdGuard Home. Cached answers can come back sooner.</figcaption>
