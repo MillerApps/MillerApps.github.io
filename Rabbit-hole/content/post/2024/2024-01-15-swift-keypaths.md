@@ -1,14 +1,13 @@
 ---
-layout: post
-title:  "Swift KeyPaths"
-date:   2024-01-15 5:36:45
+title: "Swift KeyPaths"
+date: 2024-01-15T05:36:45Z
+draft: false
 categories: ["neat", "things new to me", "software", "swift", "keypath"]
-comments: True
+comments: true
 author: Tyler Miller
 description: "What the hell is a KeyPath? A quick look at how to read a property in Swift using a key path."
 tags: [Swift, KeyPaths]
-permalink: swift-keypaths
-archived: false
+aliases: [/swift-keypaths/]
 ---
 
 So what is a KeyPath in Swift? Lets try to answer this in a simply way, note this will not be in depth, but rather a very basic rundown of what a KeyPath is. 
@@ -16,7 +15,6 @@ So what is a KeyPath in Swift? Lets try to answer this in a simply way, note thi
 
 > 📘 Info
 >  Please Note: I Am not an expert and this is more or less a way for me to help cement the basics of this concept in my own mind. If this is of any Value to you, thats just an added bonus! 
-{: .blockquote-info }
 
 
 To begin Apple defines a keyPath as follows:
