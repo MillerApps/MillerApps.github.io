@@ -6,6 +6,10 @@ on:
     branches:
       - master
 
+  # Refresh the footer's Hugo now.Year at 00:17 Pacific time on January 1.
+  schedule:
+    - cron: "17 8 1 1 *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
