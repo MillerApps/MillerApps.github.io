@@ -11,6 +11,12 @@ To use the Nix dev shell environment run:
 ```sh
 nix develop
 ```
+
+Local development and GitHub Pages use Hugo from the same `flake.lock`.
+Every Monday, the **Update Nix flake** workflow runs `nix flake update`,
+builds the site, and commits any lockfile changes. Pull the changes and
+re-enter `nix develop` to use the updated packages.
+
 Here are a few aspects of Hugo that really resonate with my lazy, get-things-done approach:
 - Lightning-Fast Builds
 - Easy to Learn
