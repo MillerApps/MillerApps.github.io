@@ -1,0 +1,33 @@
+name: Merge verified Dependabot updates
+
+on:
+  workflow_run:
+    workflows: ["Deploy Hugo site to Pages"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/')
+    runs-on: ubuntu-latest
+    steps:
+      # Never check out PR code or consume PR artifacts with this token.
+      - name: Squash-merge the tested revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base=master -f head="$GITHUB_REPOSITORY_OWNER:$BRANCH" \
+            --jq '.[] | select(.user.login == "dependabot[bot]" and .head.sha == env.SHA and .draft == false) | .number')
+          if [[ -n "$pr" ]]; then
+            gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"
+          fi
